@@ -24,7 +24,7 @@ pip install -r requirements.txt
 
 ## Data Preparation
 
-Update the dataset root in your chosen config file:
+Update the dataset root in your chosen config file (replace `{canonical_ds}` with the dataset name, e.g., `kinetics400`):
 
 ```yaml
 DATA:
