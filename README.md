@@ -30,20 +30,20 @@ pip install -r requirements.txt
 - `DATA.TRAIN_FILE` / `DATA.VAL_FILE`：训练/验证列表文件
 - `DATA.LABEL_LIST`：类别名称列表（见 `labels/`）
 
-标注文件格式（txt）：`video_path label`  
+标注文件格式（txt，空格分隔）示例：`videos/sample.mp4 0`  
 划分文件位于 `datasets_splits/`，已包含 Kinetics-400/600、UCF101、HMDB51、Something-Something V2 的常用划分与标签示例。
 
 ## 训练 / 评测
-单机多卡示例（按需修改配置与 GPU 数量）：
+单机多卡示例（将 8 替换为实际 GPU 数量）：
 ```bash
-torchrun --nproc_per_node=NUM_GPUS \
+torchrun --nproc_per_node=8 \
   main.py --config configs/zero_shot/train/k400/16_16_vifi_clip.yaml \
   --output exp/k400
 ```
 
 仅测试（zero-shot / base-to-novel / few-shot 均适用）：
 ```bash
-torchrun --nproc_per_node=NUM_GPUS \
+torchrun --nproc_per_node=8 \
   main.py --config configs/zero_shot/eval/ucf/16_32_vifi_clip_zs_ucf101_split1.yaml \
   --only_test --output exp/ucf_zs
 ```
