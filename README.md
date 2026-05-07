@@ -19,12 +19,11 @@
 - yacs
 - pandas
 
-版本以 `requirements.txt` 为准，若需使用更新版本请自行验证兼容性。
-
 安装依赖：
 ```bash
 pip install -r requirements.txt
 ```
+版本以 `requirements.txt` 为准，若需使用更新版本请自行验证兼容性。
 
 ## 数据准备
 在对应配置文件中设置以下字段：
@@ -32,7 +31,11 @@ pip install -r requirements.txt
 - `DATA.TRAIN_FILE` / `DATA.VAL_FILE`：训练/验证列表文件
 - `DATA.LABEL_LIST`：类别名称列表（见 `labels/`）
 
-标注文件格式（txt，空格分隔）示例：`videos/sample.mp4 0`（其中 `0` 为类别索引）。
+标注文件格式（txt，空格分隔）示例：
+```text
+videos/sample.mp4 0
+```
+其中 0 为类别索引。
 划分文件位于 `datasets_splits/`，已包含 Kinetics-400/600、UCF101、HMDB51、Something-Something V2 的常用划分与标签示例。
 
 ## 训练 / 评测
