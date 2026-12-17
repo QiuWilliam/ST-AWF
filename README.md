@@ -7,16 +7,9 @@
 </p>
 
 <p>
-  <a href="https://github.com/QiuWilliam"><strong>Weilin Qiu</strong></a><sup>1</sup> &nbsp;&middot;&nbsp;
-  <strong>Kaiyan Cao</strong><sup>1</sup> &nbsp;&middot;&nbsp;
-  <strong>Andy Jin-Hua Ma</strong><sup>1,2,3,&dagger;</sup>
-</p>
-
-<p>
-  <sup>1</sup>Sun Yat-sen University &nbsp;&nbsp;
-  <sup>2</sup>Guangdong Provincial Key Laboratory of Information Security Technology<br/>
-  <sup>3</sup>Key Laboratory of Machine Intelligence and Advanced Computing, Ministry of Education<br/>
-  <sub><sup>&dagger;</sup>Corresponding author &nbsp;&middot;&nbsp; <code>{qiuwlin5, caoky3}@mail2.sysu.edu.cn</code>, <code>majh8@mail.sysu.edu.cn</code></sub>
+  <strong>Weilin Qiu</strong> &nbsp;&middot;&nbsp;
+  <strong>Kaiyan Cao</strong> &nbsp;&middot;&nbsp;
+  <strong>Andy Jin-Hua Ma</strong>
 </p>
 
 <p>
