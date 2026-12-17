@@ -24,7 +24,6 @@
   <a href="https://arxiv.org/pdf/2612.26227"><img src="https://img.shields.io/badge/Paper-PDF-red.svg?style=flat-square" alt="Paper PDF"></a>
   <a href="https://neurips.cc/"><img src="https://img.shields.io/badge/Conference-NeurIPS%202026-4b44ce.svg?style=flat-square" alt="NeurIPS 2026"></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-1.11%2B-EE4C2C.svg?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"></a>
-  <a href="https://github.com/QiuWilliam/ST-AWF/stargazers"><img src="https://img.shields.io/github/stars/QiuWilliam/ST-AWF?style=flat-square&color=f5b800" alt="GitHub Stars"></a>
 </p>
 
 <p>
@@ -40,16 +39,9 @@
 
 ---
 
-## 🔥 News
-
-- **[2026.12]** 📄 Our paper is now available on [arXiv (2612.26227)](https://arxiv.org/abs/2612.26227), and the official implementation is publicly released!
-- **[2026]** 🎉 **ST-AWF** has been accepted at **NeurIPS 2026**!
-
----
-
 ## ✨ Overview
 
-> **TL;DR:** Generic LLM-generated action descriptions are often coarse and noisy for specific video instances. **ST-AWF** decouples action knowledge into fine-grained **spatial** (objects/scenes) and **temporal** (sequential sub-actions) attributes, dynamically re-weights them per video via **vision-guided Top-$K$ frame similarity**, and aligns them through **dual-attention cross-modal fusion** — achieving state-of-the-art performance across base-to-novel, few-shot, and zero-shot video recognition with only **5.3M** trainable parameters on frozen CLIP ViT-B/16.
+> **TL;DR:** Generic LLM-generated action descriptions are often coarse and noisy for specific video instances. **ST-AWF** decouples action knowledge into fine-grained **spatial** (objects/scenes) and **temporal** (sequential sub-actions) attributes, dynamically re-weights them per video via **vision-guided Top-K frame similarity**, and aligns them through **dual-attention cross-modal fusion** — achieving state-of-the-art performance across base-to-novel, few-shot, and zero-shot video recognition with only **5.3M** trainable parameters on frozen CLIP ViT-B/16.
 
 <div align="center">
   <img src="assets/motivation.png" alt="Motivation of ST-AWF" width="92%">
@@ -59,8 +51,12 @@
 ### Key Contributions
 
 1. **Spatial-Temporal Attributes Enhanced Prompting:** Decouples class-level LLM descriptions into offline-generated **spatial attributes** (key objects, tools, scenes) and **temporal attributes** (ordered sub-action phases), embedded alongside learnable soft context tokens into structured text prompts:
-   $$P_T = [T_a][A_1]\dots[A_N][T_b][B_1]\dots[B_N][T_c][\text{CLS}]$$
-2. **Vision-Guided Prompt Weighting:** Computes frame-to-attribute cosine similarities and applies a **Top-$K$ frame filtering** strategy to emphasize discriminative attributes relevant to each specific video while suppressing redundant or absent LLM attributes.
+
+   $$
+   P_T = [T_a][A_1]\dots[A_N][T_b][B_1]\dots[B_N][T_c][\text{CLS}]
+   $$
+
+2. **Vision-Guided Prompt Weighting:** Computes frame-to-attribute cosine similarities and applies a **Top-K frame filtering** strategy to emphasize discriminative attributes relevant to each specific video while suppressing redundant or absent LLM attributes.
 3. **Dual-Attention Cross-Modal Fusion:** Employs bidirectional cross-attention across dedicated spatial and temporal branches (augmented with lightweight temporal modeling) to refine video representations while keeping the pre-trained CLIP backbone frozen.
 
 ---
@@ -183,7 +179,7 @@ All main experiments use a frozen **CLIP ViT-B/16** backbone with only **5.3M** 
 | MSTA<sup>&dagger;</sup> | 45.8 &plusmn; 0.6 | 72.1 &plusmn; 1.0 | <u>67.8 &plusmn; 0.4</u> |
 | **ST-AWF (Ours)** | **49.3 &plusmn; 1.0** | **76.3 &plusmn; 0.5** | **69.0 &plusmn; 0.3** |
 
-### 3. Few-Shot Video Recognition ($K \in \{2, 4, 8, 16\}$)
+### 3. Few-Shot Video Recognition (K = 2, 4, 8, 16)
 
 <table>
   <thead>
@@ -442,6 +438,4 @@ If you find **ST-AWF** useful in your research, please consider giving us a star
 
 ## 🙏 Acknowledgements
 
-Our codebase builds upon [CLIP](https://github.com/openai/CLIP) and [ViFi-CLIP](https://github.com/muzairkhattak/ViFi-CLIP), and draws inspiration from attribute-anchored prompt learning (**ATPrompt**, ICCV 2025). We sincerely thank the authors for open-sourcing their work.
-
-This work was supported in part by the National Natural Science Foundation of China (U22A2095, 62276281) and the Guangdong Basic and Applied Basic Research Foundation, China (2024A1515011882).
+Our codebase builds upon [CLIP](https://github.com/openai/CLIP) and [ViFi-CLIP](https://github.com/muzairkhattak/ViFi-CLIP), and draws inspiration from attribute-anchored prompt learning ([ATPrompt](https://github.com/zhengli97/ATPrompt), ICCV 2025). We sincerely thank the authors for open-sourcing their work.
